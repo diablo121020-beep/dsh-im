@@ -43,11 +43,13 @@ test('modern permission adapter reads structured live values without activating 
   assert.ok(calls.every((call) => call.signal instanceof AbortSignal));
 });
 
+const CORDIS_ROOT = Symbol.for('cordis.root');
+
 function fakeContext(gateway) {
   const listeners = new Map();
   const root = {};
   const ctx = {
-    root,
+    [CORDIS_ROOT]: root,
     typertGateway: gateway,
     on(event, listener) {
       const entries = listeners.get(event) ?? [];
@@ -387,7 +389,7 @@ test('modern adapter maps the narrow legacy API without changing HarnessClient',
   const first = harnessConnection(ctx);
   const second = harnessConnection(ctx);
   assert.equal(first.apiProxy, second.apiProxy);
-  assert.equal(first.interactionScope, ctx.root);
+  assert.equal(first.interactionScope, ctx[CORDIS_ROOT]);
 
   const workspace = await first.apiProxy.workspace.list({ rpcId: 'workspace-list', payload: {} });
   assert.equal(workspace.result.value.items[0].path, '/workspace');
@@ -541,7 +543,7 @@ test('modern adapter preserves Typert business failures as Harness RPC errors', 
   const { ctx } = fakeContext(gateway);
   const client = new HarnessClient({
     apiProxy: modernHarnessApi(ctx),
-    interactionScope: ctx.root,
+    interactionScope: ctx[CORDIS_ROOT],
     workspace: '/workspace',
   });
   await assert.rejects(

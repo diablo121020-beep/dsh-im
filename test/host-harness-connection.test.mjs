@@ -10,8 +10,15 @@ const IM_CHANNELS = [
   'slack', 'telegram', 'discord', 'whatsapp', 'matrix', 'wecom-app', 'imessage', 'email',
 ];
 
+const CORDIS_ROOT = Symbol.for('cordis.root');
+
 function modernContext(extra = {}) {
-  return Object.defineProperties({ typertGateway: { invoke() {}, stream() {} }, on() {} }, Object.getOwnPropertyDescriptors(extra));
+  const descriptors = Object.getOwnPropertyDescriptors(extra);
+  if (Object.hasOwn(descriptors, 'root')) {
+    descriptors[CORDIS_ROOT] = { value: descriptors.root.value, enumerable: true };
+    delete descriptors.root;
+  }
+  return Object.defineProperties({ typertGateway: { invoke() {}, stream() {} }, on() {} }, descriptors);
 }
 
 test('Host connections use the modern gateway and share the current Cordis root', () => {

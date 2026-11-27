@@ -89,10 +89,12 @@
       "platform": "web"
     },
     "compatibility": {
-      "dsh": "0.2.2-rc.5",
+      "dsh": "0.2.2-rc.3",
       "dshReleases": {
         "0.2.0-rc.2": "compatible",
         "0.2.1-rc.2": "compatible",
+        "0.2.2-rc.3": "compatible",
+        "0.2.2-rc.4": "compatible",
         "0.2.2-rc.5": "compatible"
       },
       "profiles": [
@@ -106,7 +108,8 @@
     "check": "npm run build && npm test && node scripts/verify-package.mjs"
   },
   "engines": {
-    "node": ">=22.19"
+    "node": ">=22.19",
+    "dsh": ">=0.2.2-rc.3"
   },
   "dependencies": {
     "@matrix-org/olm": "3.2.15",

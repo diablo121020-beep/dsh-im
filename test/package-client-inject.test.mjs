@@ -42,7 +42,7 @@ test('client inject list names loadable DSH 0.2.2-rc.5 client rows', () => {
 
 test('the declared compatibility baseline is a released host this client targets', () => {
   const { compatibility } = manifest.dsh;
-  assert.equal(compatibility.dsh, '0.2.2-rc.5');
+  assert.equal(compatibility.dsh, '0.2.2-rc.3');
   assert.equal(compatibility.dshReleases[compatibility.dsh], 'compatible');
   assert.deepEqual(compatibility.profiles, ['web']);
   for (const [release, state] of Object.entries(compatibility.dshReleases)) {
@@ -53,12 +53,12 @@ test('the declared compatibility baseline is a released host this client targets
 
 test('the update panel documents the current compatibility baseline', async () => {
   const panel = await readFile(resolve(root, 'plugin-src/client/update-panel.js'), 'utf8');
-  assert.match(panel, /dsh-im 5\.10\.0 起支持 DSH 0\.2\.2-rc\.5。/u);
+  assert.match(panel, /dsh-im 5\.10\.0 起支持 DSH 0\.2\.2-rc\.3。/u);
   for (const file of ['plugin-src/client/i18n.js', 'plugin-src/client/i18n-ru.js']) {
     const source = await readFile(resolve(root, file), 'utf8');
     assert.match(
       source,
-      /'dsh-im 5\.10\.0 起支持 DSH 0\.2\.2-rc\.5。'/u,
+      /'dsh-im 5\.10\.0 起支持 DSH 0\.2\.2-rc\.3。'/u,
       `${file} must translate the compatibility hint`,
     );
   }
